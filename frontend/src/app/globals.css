@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 248, 248, 248;
+  /* #F8F8F8 */
+  --background-end-rgb: 255, 255, 255;
+  /* #FFFFFF */
+
+  --primary-blue: #0078D4;
+  /* Microsoft Blue */
+  --primary-hover: #106EBE;
+  --neutral-gray: #F3F2F1;
+  --border-gray: #E1DFDD;
+  --text-primary: #201F1E;
+  --text-secondary: #605E5C;
+}
+
+body {
+  color: var(--text-primary);
+  background: #F8F8F8;
+  font-family: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .microsoft-card {
+    @apply bg-white border border-[#E1DFDD] rounded-sm shadow-sm p-5;
+  }
+
+  .microsoft-input {
+    @apply w-full px-3 py-2 border border-[#8A8886] hover:border-[#323130] focus:border-[#0078D4] focus:outline-none rounded-sm transition-colors text-sm;
+  }
+
+  .microsoft-btn-primary {
+    @apply bg-[#0078D4] hover:bg-[#106EBE] text-white px-5 py-1.5 rounded-sm font-semibold text-sm transition-colors shadow-sm active:bg-[#005A9E];
+  }
+
+  .microsoft-btn-secondary {
+    @apply bg-white border border-[#8A8886] hover:bg-[#F3F2F1] text-[#201F1E] px-5 py-1.5 rounded-sm font-semibold text-sm transition-colors shadow-sm;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
